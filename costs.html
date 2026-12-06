@@ -38,20 +38,20 @@
   <section class="cost-summary-grid">
     <article class="mini-stat">
       <p>Total Spend</p>
-      <h3>$1,245.00</h3>
+      <h3 id="reportSpend">$1,245.00</h3>
       <small>Current month</small>
     </article>
 
     <article class="mini-stat">
       <p>Budget Limit</p>
-      <h3>$1,500.00</h3>
+      <h3 id="reportBudget">$1,500.00</h3>
       <small>Monthly cap</small>
     </article>
 
     <article class="mini-stat">
       <p>Status</p>
-      <h3>Within Budget</h3>
-      <small>$255 remaining</small>
+      <h3 id="reportStatus">Approaching limit</h3>
+      <small id="reportBalance">$255.00 remaining</small>
     </article>
   </section>
 
@@ -65,44 +65,38 @@
           <tr>
             <th>Service Category</th>
             <th>Estimated Cost</th>
-            <th>Budget Limit</th>
-            <th>Status</th>
+            <th>Share of Spend</th>
           </tr>
         </thead>
 
         <tbody>
-          <tr>
+          <tr data-cost-category="Compute">
             <td>Compute</td>
-            <td>$520.00</td>
-            <td>$650.00</td>
-            <td><span class="status good">On Track</span></td>
+            <td data-cost-value>$520.00</td>
+            <td data-cost-share>41.8%</td>
           </tr>
-          <tr>
+          <tr data-cost-category="Storage">
             <td>Storage</td>
-            <td>$210.00</td>
-            <td>$250.00</td>
-            <td><span class="status warning">Watch</span></td>
+            <td data-cost-value>$210.00</td>
+            <td data-cost-share>16.9%</td>
           </tr>
-          <tr>
+          <tr data-cost-category="Database">
             <td>Database</td>
-            <td>$340.00</td>
-            <td>$400.00</td>
-            <td><span class="status good">On Track</span></td>
+            <td data-cost-value>$340.00</td>
+            <td data-cost-share>27.3%</td>
           </tr>
-          <tr>
+          <tr data-cost-category="Networking">
             <td>Networking</td>
-            <td>$175.00</td>
-            <td>$200.00</td>
-            <td><span class="status warning">Watch</span></td>
+            <td data-cost-value>$175.00</td>
+            <td data-cost-share>14.1%</td>
           </tr>
         </tbody>
 
         <tfoot>
           <tr>
             <th>Total</th>
-            <td>$1,245.00</td>
-            <td>$1,500.00</td>
-            <td><span class="status good">Within Budget</span></td>
+            <td id="reportTotal">$1,245.00</td>
+            <td>100%</td>
           </tr>
         </tfoot>
       </table>
@@ -112,9 +106,7 @@
   <section class="dashboard-card insight-card">
     <h2>Dashboard Note</h2>
     <p>
-      Current values are prototype estimates prepared for the first release.
-      Automated calculations, budget alerts, and interactive reporting are planned
-      for the JavaScript enhancement phase.
+      The service costs are fixed sample estimates, not live cloud billing data. The budget limit is saved locally and shared with the dashboard.
     </p>
   </section>
 </main>
@@ -123,6 +115,6 @@
     <p>&copy; 2026 CloudCost Tracker. Smart budgeting. Smarter decisions.</p>
   </footer>
 
-  <script src="assets/js/script.js"></script>
+  <script type="module" src="assets/js/script.js"></script>
 </body>
 </html>
